@@ -1,4 +1,13 @@
 function daq2h5_folders(froot, varargin)
+% DAQ2H5_FOLDERS compress .daq files to .h5 files and move to a backup
+%  drive
+%
+% Example:
+% daq2h5_folders('Y:\NeuRLab\Data\', 'move_file', 'E:\raw_daq','subfolder_list', 1401:1450)
+%
+% See also daq2h5, daq2h5_single_folder
+%
+% 2026 HRK
 
 move_file = '';
 force_convert = 0;

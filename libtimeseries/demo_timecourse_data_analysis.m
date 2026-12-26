@@ -399,7 +399,7 @@ spd_psths = filter_psth(all_neuron_LocOnV, get_datanames(tD, 'VR_SPD2'))
 % look into filtered_psths variable. It contains only two groups.
 filtered_psths = filter_psth_group(spd_psths, [1 1 0]'); 
 figure;
-plot_mpsths(filtered_psths);
+avg_spd_psth = plot_mpsths(filtered_psths);
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% quantify and population analysis
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -28,7 +28,7 @@ addpath([KM_DIR filesep 'km_public\libkm\libpopulation\']);
 addpath([KM_DIR filesep 'km_public\libkm\libutil\']);
 
 
-ANALYSIS_ROOT  = 'Z:\km_lab\libkm\demo'; % for HyungGoo
+ANALYSIS_ROOT  = 'Z:\km_lab\libkm\demo\result'; % for HyungGoo
 % ANALYSIS_ROOT  = [CURR_DIR filesep 'DemoAnalysisRoot' filesep];
 
 % set cell numbers of interest for each monkey

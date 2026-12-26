@@ -201,9 +201,11 @@ if test_diff && any(any(~isnan(rate_rsp)))
                     if nColor == 2 % need to be changed using Wilcoxon test
                         assert(nnz(grpid == 1) == nnz(grpid == 2), '# of groups should match in paired test');
                         for iC = resample_start_idx:nSkip:nTime
-                            if nnum(rate_rsp(grpid == 1,iC)) > 0 && nnum(rate_rsp(grpid==2,iC)) > 0
+                            if nnum(rate_rsp(grpid == 1,iC)) > 0 && nnum(rate_rsp(grpid==2,iC)) > 0 && nnum(rate_rsp(grpid == 1,iC)) == nnum(rate_rsp(grpid == 2,iC))
                                 pDiff(iC) = signrank(nonnans(rate_rsp(grpid==1,iC)), nonnans(rate_rsp(grpid==2,iC)));
                                 %         pDiff(iC) = anova1(rate_rsp(:, iC), grpid,'off');
+                            elseif nnum(rate_rsp(grpid == 1,iC)) > 0 && nnum(rate_rsp(grpid==2,iC)) > 0 && nnum(rate_rsp(grpid == 1,iC)) ~= nnum(rate_rsp(grpid == 2,iC))
+                                pDiff(iC) = NaN;
                             end
                         end
                     elseif nColor > 2
