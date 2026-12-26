@@ -52,7 +52,8 @@ end
 % plot PSMAs (peri-stimulus moving average)
 for iF = 1:nF
     psths = c_psths{iF};
-    plot_mpsths(psths, 'ax', ax(iF), leftover_varargin{:})
+    % use the short title by default. title_style in varargin overrides it
+    plot_mpsths(psths, 'ax', ax(iF), 'title_style', 'simple', leftover_varargin{:})
     
     atitle(ax(iF), c_title{iF});
 end

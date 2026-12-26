@@ -62,9 +62,14 @@ grp_lim = 10;
 check_event_timing = 2;   % 0: print out msg, 1: warning (might miss), 2: msg dialog (cannot miss but can ignore) 3: evoke an error (no way to miss)
 use_subgrp_psths = 0;       % use psths with a sebset of groups
 grp_order_only = 0;         % when combining grp, only care about grp order (first, 2nd, ) and ignore gname
+title_style = 'detail';     % 'detail': add # of mice, datasets, and trials above the n/nHo/nTot line. 'simple': n/nHo/nTot only
 
 % process options
 process_varargin(varargin);
+
+if ~any(strcmp(title_style, {'simple','detail'}))
+    error('title_style should be ''simple'' or ''detail''');
+end
 
 if isempty(ax), ax = gca; end;
 avg_psth = []; comb_means = []; h_psth.avg_psth = []; h_psth.ind_psth = []; h_psth.event = [];
@@ -144,6 +149,15 @@ if ~isempty(avg_grp)
     assert(strcmp(psth_sort_format, 'no_sort'), 'sort option should be no_sort with avg_grp');
     
     [avg_grp_cmap,~, avg_grp_idx] = grp2coloridx(avg_grp, 20);
+end
+
+% add # of mice, datasets, and trials to the title
+if strcmp(title_style, 'detail')
+    b_used = true(n_psth, 1);
+    % psths whose avg_grp is NaN are not averaged. do not count them.
+    if ~isempty(avg_grp), b_used = ~isnan(avg_grp_idx(:)); end
+    [~, sCounts] = count_mpsths_n(cPSTH(b_used), flist(b_used));
+    add_counts_to_title(ax, sCounts);
 end
 
 % plot individual psths
@@ -278,6 +292,8 @@ switch(plot_type)
         end
         
         plot_continuous_array(avg_psth.x, avg_psth.rate_rsp(idx_trials,:), grp_idx(idx_trials), 1, ax);
+        % plot_continuous_array overwrites the title. add the counts again
+        if strcmp(title_style, 'detail'), add_counts_to_title(ax, sCounts); end
         
         % show events
         if ~isempty(event_header) && isfield(avg_psth, 'event')
@@ -303,3 +319,7 @@ if pct_basediff
     plot(x, sum( comb_pBaseDiff < .05 ) / size(comb_pBaseDiff, 1) );
 end
 
+function add_counts_to_title(ax, sCounts)
+% put sCounts above the current title as a separate line
+sTitle = cellstr(get(get(ax, 'title'), 'string'));
+title(ax, [{sCounts}; sTitle(:)]);

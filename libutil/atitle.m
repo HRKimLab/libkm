@@ -34,15 +34,18 @@ prev_title = get(get(ax, 'title'),'string');
 
 % new version of matlab uses cell array of string for multiple lines.
 if iscell(prev_title)
+    % '\n' in sTitle requests a separate line. remove it since it is not interpreted here.
+    bNewLine = ~isempty(regexp(sTitle, '\\n', 'once'));
+    sTitle = regexprep(sTitle, '\\n', '');
     if bFirst
-        if numel([prev_title{1} sTitle]) > MAX_CHAR_LEN
+        if bNewLine || numel([prev_title{1} sTitle]) > MAX_CHAR_LEN
             new_title = {sTitle, prev_title{:}};
         else
             new_title = prev_title;
             new_title{1} = [sTitle content_split prev_title{1}];
         end
     else
-        if numel([prev_title{end} sTitle]) > MAX_CHAR_LEN
+        if bNewLine || numel([prev_title{end} sTitle]) > MAX_CHAR_LEN
             new_title = {prev_title{:}, sTitle};
         else
             new_title = prev_title;
